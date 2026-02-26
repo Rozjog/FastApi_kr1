@@ -1,17 +1,12 @@
-from fastapi import FastAPI, HTTPException
-from models import Feedback
+from fastapi import FastAPI
+from models import FeedBack
 
-app = FastAPI()
-forbidden_words = ["кринж", "рофл", "вайб"]
 feedbacks = []
+app = FastAPI()
 
 @app.post("/feedback")
-async def create_feedback(feedback: Feedback):  
-    message_lower = feedback.message.lower()
-    for word in forbidden_words:
-        if word in message_lower: 
-            raise ValueError("Использование недопустимых слов")
+async def create_feedback(feedback: FeedBack):  
     feedbacks.append(feedback)
     return {
         "message": f"Спасибо, {feedback.name}! Ваш отзыв сохранён."
-    }   
+    }       
